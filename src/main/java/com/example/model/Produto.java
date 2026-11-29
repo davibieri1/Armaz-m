@@ -8,10 +8,12 @@ public abstract class Produto {
     private int quantEmEstoque;
     private int estoqueMin;
     private double tempoDeSeparacao;
-    
-    public Produto(){
+    private int codigo;
+
+    public Produto() {
 
     }
+
     public Produto(String nome, String descricao, double precoUnitario, double peso, int quantEmEstoque, int estoqueMin,
             double tempoDeSeparacao) {
         setNome(nome);
@@ -23,17 +25,17 @@ public abstract class Produto {
         setTempoDeSeparacao(tempoDeSeparacao);
     }
 
-    public void reabastecer(int quant){
-        if(quant > 0)
-        quantEmEstoque += quant;
+    public void reabastecer(int quant) {
+        if (quant > 0)
+            quantEmEstoque += quant;
     }
 
     public abstract String exibirDetalhes();
 
     public abstract double calcularTaxaManuseio();
 
-    public boolean estoqueBaixo(){
-        if(quantEmEstoque<= estoqueMin){
+    public boolean estoqueBaixo() {
+        if (quantEmEstoque <= estoqueMin) {
             return true;
         }
         return false;
@@ -44,14 +46,13 @@ public abstract class Produto {
     }
 
     public boolean setNome(String nome) {
-       if(nome.length()>=3){
-        this.nome = nome;
-        return true;
-    }
-    else{
-        System.out.println("Nome Inválido.");
-        return false;
-    }
+        if (nome != null && nome.trim().length() >= 3) {
+            this.nome = nome;
+            return true;
+        } else {
+            System.out.println("Nome Inválido.");
+            return false;
+        }
     }
 
     public String getDescricao() {
@@ -59,7 +60,8 @@ public abstract class Produto {
     }
 
     public void setDescricao(String descricao) {
-        this.descricao = descricao;
+        if (descricao != null)
+            this.descricao = descricao;
     }
 
     public double getPrecoUnitario() {
@@ -67,7 +69,7 @@ public abstract class Produto {
     }
 
     public void setPrecoUnitario(double precoUnitario) {
-        if(precoUnitario > 0){
+        if (precoUnitario > 0) {
             this.precoUnitario = precoUnitario;
         }
     }
@@ -77,7 +79,7 @@ public abstract class Produto {
     }
 
     public void setPeso(double peso) {
-        if(peso > 0){
+        if (peso > 0) {
             this.peso = peso;
         }
     }
@@ -87,7 +89,7 @@ public abstract class Produto {
     }
 
     public void setQuantEmEstoque(int quantEmEstoque) {
-        if(quantEmEstoque>=0){
+        if (quantEmEstoque >= 0) {
             this.quantEmEstoque = quantEmEstoque;
         }
     }
@@ -97,7 +99,7 @@ public abstract class Produto {
     }
 
     public void setEstoqueMin(int estoqueMin) {
-        if(estoqueMin>=0){
+        if (estoqueMin >= 0) {
             this.estoqueMin = estoqueMin;
         }
     }
@@ -107,10 +109,17 @@ public abstract class Produto {
     }
 
     public void setTempoDeSeparacao(double tempoDeSeparacao) {
-       if(tempoDeSeparacao > 0){
-        this.tempoDeSeparacao = tempoDeSeparacao;
+        if (tempoDeSeparacao > 0) {
+            this.tempoDeSeparacao = tempoDeSeparacao;
+        }
     }
-}
-    
-   
+
+    public int getCodigo() {
+        return codigo;
+    }
+
+    public void setCodigo(int codigo) {
+        this.codigo = codigo;
+    }
+
 }

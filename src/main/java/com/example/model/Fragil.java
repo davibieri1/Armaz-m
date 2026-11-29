@@ -1,6 +1,6 @@
 package com.example.model;
 
 public interface Fragil {
-    public void getTaxaEmbalagemEspecial();
-    public void getInstrucoesManuseio();
+    public double getTaxaEmbalagemEspecial();
+    public String getInstrucoesManuseio();
 }
