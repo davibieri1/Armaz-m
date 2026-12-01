@@ -34,6 +34,19 @@
 
 ---
 
+## 🖼️ Telas
+
+<table>
+  <tr>
+    <td align="center"><b>🔐 Login</b><br><img src="docs/telas/login.png" width="100%"></td>
+    <td align="center"><b>🚨 Alertas do Gerente</b><br><img src="docs/telas/gerente-produtos.png" width="100%"></td>
+  </tr>
+  <tr>
+    <td align="center"><b>➕ Cadastro de produto</b><br><img src="docs/telas/gerente-cadastro.png" width="100%"></td>
+    <td align="center"><b>🛒 Pedido do Cliente</b><br><img src="docs/telas/cliente-pedido.png" width="100%"></td>
+  </tr>
+</table>
+
 ## 🧩 Conceitos de POO aplicados
 
 | Conceito | Onde aparece |
