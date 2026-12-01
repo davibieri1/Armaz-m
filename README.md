@@ -22,7 +22,7 @@
 
 | Integrante | GitHub |
 
-| NOME COMPLETO 1 | [@davibieri1](https://github.com/davibieri1) |
+| DAVI LASMAR BIERI | [@davibieri1](https://github.com/davibieri1) |
 
 ---
 
