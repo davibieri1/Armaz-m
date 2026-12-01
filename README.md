@@ -1,29 +1,66 @@
-#Projeto Armazém
+<h1 align="center">📦 Projeto Armazém</h1>
 
-Sistema de gestão de armazém desenvolvido em Java com JavaFX, aplicando os conceitos de Programação Orientada a Objetos.
+<p align="center">
+  Sistema de gestão de armazém com interface gráfica, feito em <b>Java + JavaFX</b><br>
+  aplicando os pilares da Programação Orientada a Objetos.
+</p>
 
-Disciplina: Programação 2 | Prof. Pedro Girotto
-Centro Universitário do Estado do Pará | Engenharia de Computação
-##Desenvolvedor
--Davi Lasmar Bieri
-## Funcionalidades
+<p align="center">
+  <img src="https://img.shields.io/badge/Java-25-orange?style=for-the-badge&logo=openjdk&logoColor=white" alt="Java">
+  <img src="https://img.shields.io/badge/JavaFX-UI-blue?style=for-the-badge&logo=java&logoColor=white" alt="JavaFX">
+  <img src="https://img.shields.io/badge/Maven-Build-C71A36?style=for-the-badge&logo=apachemaven&logoColor=white" alt="Maven">
+</p>
 
-**Gerente do Armazém:** cadastra o armazém, cadastra, edita, remove e reabastece produtos (alimentos, bebidas e eletrônicos), vê alertas de estoque baixo e produtos vencidos, e salva as alterações.
+<p align="center">
+  🎓 Centro Universitário do Estado do Pará · Engenharia de Computação<br>
+  👨‍🏫 Prof. Pedro Girotto · Programação 2
+</p>
 
-**Cliente:** vê os armazéns, escolhe produtos e quantidades, vê o total e o tempo estimado de espera, e finaliza o pedido.
+---
 
-## Primeiro acesso
+## 🙎 Desenvolvedor
 
-1. Na tela de login, clique em **Criar conta** e cadastre um **Gerente**.
-2. Entre como Gerente, cadastre o armazém e alguns produtos.
-3. Saia, crie uma conta de **Cliente** e faça um pedido.
+| Integrante | GitHub |
 
-Os dados são salvos no arquivo `dados-armazen.ser`, criado na pasta de execução.
+| NOME COMPLETO 1 | [@davibieri1](https://github.com/davibieri1) |
 
-## Estrutura
+---
 
-- `model`: classes de domínio (sem dependência do JavaFX)
-- `controller`: controladores das telas
-- `persistencia`: salvar e carregar dados
-- `resources`: telas FXML
-- `docs`: diagrama UML
+## ✨ Funcionalidades
+
+**🧑‍💼 Gerente:** cadastra o armazém, cadastra, edita, remove e reabastece produtos, vê alertas de estoque baixo e vencidos, e salva as alterações.
+
+**🛒 Cliente:** vê os armazéns, escolhe produtos e quantidades, vê total e tempo de espera, e finaliza o pedido.
+
+---
+
+## 🧩 Conceitos de POO aplicados
+
+| Conceito | Onde aparece |
+|---|---|
+| 🔒 Encapsulamento | Atributos privados com validação nos `set` e construtores |
+| 🧬 Herança multinível | `Produto` → `ProdutoPerecivel` → `Alimento` / `Bebida` |
+| 🎭 Polimorfismo | `calcularTaxaManuseio()` e `exibirDetalhes()` |
+| 🔌 Interfaces | `Fragil` e `GerenciavelEstoque` |
+| 🧱 Composição | `Armazem` ◆ `Endereco`, `Pedido` ◆ `ItemPedido` |
+| 🔗 Agregação | `Armazem` ◇ `Produto`, `Pedido` ◇ `Cliente` |
+
+---
+
+## 🚀 Como executar
+
+Requisitos: **JDK 25**, **Maven 3.9+** e **Git**.
+
+```bash
+git clone https://github.com/USUARIO/REPOSITORIO.git
+cd REPOSITORIO
+mvn javafx:run
+```
+
+---
+
+## 📐 Diagrama UML
+
+<p align="center">
+  <img src="docs/Diagrama_UML_Armazém.drawio.png" alt="Diagrama UML" width="100%">
+</p>
