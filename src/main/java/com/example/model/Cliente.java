@@ -1,6 +1,7 @@
 package com.example.model;
+import java.io.Serializable;
 import java.util.ArrayList;
-public class Cliente extends Usuario{
+public class Cliente extends Usuario implements Serializable {
 
     private ArrayList<Pedido> pedidos;
     public Cliente(String nome, String email, String senha){

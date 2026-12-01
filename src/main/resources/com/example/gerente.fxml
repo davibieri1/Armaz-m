@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<ScrollPane fitToWidth="true" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.controller.GerenteController">
+    <content>
+        <VBox spacing="12" prefWidth="900">
+            <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+            <Label text="Painel do gerente" style="-fx-font-size: 22px; -fx-font-weight: bold;"/>
+
+            <VBox fx:id="formularioArmazem" spacing="8">
+                <Label text="Cadastre seu armazém" style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+                <TextField fx:id="campoNomeArmazem" promptText="Nome do armazém"/>
+                <TextField fx:id="campoRua" promptText="Rua"/>
+                <HBox spacing="8">
+                    <TextField fx:id="campoNumero" promptText="Número"/>
+                    <TextField fx:id="campoCidade" promptText="Cidade"/>
+                    <TextField fx:id="campoCapacidade" promptText="Capacidade máxima"/>
+                </HBox>
+                <Button text="Cadastrar armazém" onAction="#cadastrarArmazem"/>
+            </VBox>
+
+            <VBox fx:id="painelArmazem" spacing="10" visible="false" managed="false">
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <Label fx:id="rotuloArmazem" text="Armazém"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Button text="Salvar" onAction="#salvar"/>
+                    <Button text="Sair" onAction="#sair"/>
+                </HBox>
+
+                <TitledPane text="Cadastrar produto" expanded="true">
+                    <content>
+                        <VBox spacing="8">
+                            <ComboBox fx:id="comboTipo" promptText="Tipo de produto"/>
+                            <GridPane hgap="8" vgap="8">
+                                <TextField fx:id="campoNomeProduto" promptText="Nome" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                                <TextField fx:id="campoDescricao" promptText="Descrição" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+                                <TextField fx:id="campoPreco" promptText="Preço" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                                <TextField fx:id="campoPeso" promptText="Peso" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+                                <TextField fx:id="campoQuantidade" promptText="Quantidade inicial" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                                <TextField fx:id="campoEstoqueMin" promptText="Estoque mínimo" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+                                <TextField fx:id="campoTempoSeparacao" promptText="Tempo de separação" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+                            </GridPane>
+
+                            <VBox fx:id="camposPereciveis" spacing="8">
+                                <HBox spacing="8">
+                                    <DatePicker fx:id="campoValidade" promptText="Validade"/>
+                                    <TextField fx:id="campoTemperatura" promptText="Temperatura de conservação"/>
+                                </HBox>
+                            </VBox>
+                            <VBox fx:id="camposAlimento" spacing="8">
+                                <HBox spacing="8">
+                                    <TextField fx:id="campoCategoria" promptText="Categoria"/>
+                                    <CheckBox fx:id="checkOrganico" text="Orgânico"/>
+                                </HBox>
+                            </VBox>
+                            <VBox fx:id="camposBebida" spacing="8">
+                                <HBox spacing="8">
+                                    <TextField fx:id="campoVolume" promptText="Volume"/>
+                                    <CheckBox fx:id="checkAlcoolica" text="Alcoólica"/>
+                                </HBox>
+                            </VBox>
+                            <VBox fx:id="camposEletronico" spacing="8">
+                                <HBox spacing="8">
+                                    <ComboBox fx:id="comboVoltagem" promptText="Voltagem"/>
+                                    <TextField fx:id="campoGarantia" promptText="Garantia (meses)"/>
+                                </HBox>
+                            </VBox>
+                            <HBox spacing="8">
+                                <Button fx:id="botaoAdicionarProduto" text="Adicionar produto" onAction="#adicionarProduto"/>
+                                <Button fx:id="botaoSalvarEdicao" text="Salvar edição" onAction="#salvarEdicao"
+                                        visible="false" managed="false"/>
+                                <Button fx:id="botaoCancelarEdicao" text="Cancelar edição" onAction="#cancelarEdicao"
+                                        visible="false" managed="false"/>
+                            </HBox>
+                        </VBox>
+                    </content>
+                </TitledPane>
+
+                <TableView fx:id="tabelaProdutos" prefHeight="300">
+                    <columns>
+                        <TableColumn fx:id="colunaCodigo" text="Código" prefWidth="70"/>
+                        <TableColumn fx:id="colunaNome" text="Nome" prefWidth="160"/>
+                        <TableColumn fx:id="colunaTipo" text="Tipo" prefWidth="100"/>
+                        <TableColumn fx:id="colunaPreco" text="Preço" prefWidth="90"/>
+                        <TableColumn fx:id="colunaQuantidade" text="Quantidade" prefWidth="100"/>
+                        <TableColumn fx:id="colunaEstoqueMin" text="Estoque mínimo" prefWidth="110"/>
+                        <TableColumn fx:id="colunaValidade" text="Validade" prefWidth="130"/>
+                    </columns>
+                </TableView>
+                <HBox spacing="8">
+                    <Button text="Editar produto selecionado" onAction="#editarProduto"/>
+                    <Button text="Remover produto selecionado" onAction="#removerProduto"/>
+                    <Button text="Reabastecer selecionado" onAction="#reabastecerProduto"/>
+                </HBox>
+                <Label text="Amarelo: estoque baixo. Vermelho: produto vencido."/>
+            </VBox>
+        </VBox>
+    </content>
+</ScrollPane>

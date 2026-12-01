@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox alignment="CENTER" spacing="12" prefWidth="380" prefHeight="440"
+      xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.example.controller.CadastroController">
+    <padding><Insets top="24" right="28" bottom="24" left="28"/></padding>
+
+    <Label text="Criar conta" style="-fx-font-size: 22px; -fx-font-weight: bold;"/>
+    <TextField fx:id="campoNome" promptText="Nome completo"/>
+    <TextField fx:id="campoEmail" promptText="E-mail"/>
+    <PasswordField fx:id="campoSenha" promptText="Senha (mínimo 6 caracteres)"/>
+    <ComboBox fx:id="comboTipoUsuario" promptText="Tipo de conta" maxWidth="Infinity"/>
+    <Button text="Cadastrar" onAction="#cadastrar" maxWidth="Infinity"/>
+    <Button text="Voltar ao login" onAction="#voltar" maxWidth="Infinity"/>
+</VBox>

@@ -1,6 +1,8 @@
 package com.example.model;
 
-public class GerenteArmazem extends Usuario {
+import java.io.Serializable;
+
+public class GerenteArmazem extends Usuario implements Serializable {
     private Armazem armazem;
 
     public GerenteArmazem(String nome, String email, String senha){

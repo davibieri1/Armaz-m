@@ -1,6 +1,8 @@
 package com.example.model;
 
-public class Eletronico extends Produto implements Fragil {
+import java.io.Serializable;
+
+public class Eletronico extends Produto implements Fragil, Serializable {
     private int voltagem;
     private int tempoDeGarantia;
 

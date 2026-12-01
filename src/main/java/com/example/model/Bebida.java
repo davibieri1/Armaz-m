@@ -1,8 +1,9 @@
 package com.example.model;
 
+import java.io.Serializable;
 import java.time.LocalDate;
 
-public class Bebida extends ProdutoPerecivel implements Fragil {
+public class Bebida extends ProdutoPerecivel implements Fragil, Serializable {
     private double volume;
     private boolean alcoolica;
 

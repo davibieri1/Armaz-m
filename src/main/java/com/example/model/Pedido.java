@@ -1,31 +1,46 @@
 package com.example.model;
 
+import java.io.Serializable;
 import java.util.ArrayList;
 
-public class Pedido {
+public class Pedido implements Serializable {
     private ArrayList<ItemPedido> itens;
     private Cliente cliente;
     private Armazem armazem;
     private String status;
 
-    public Pedido(ArrayList<ItemPedido> itens, Cliente cliente, Armazem armazem, String status) {
-        setItens(itens);
+    public Pedido( Cliente cliente, Armazem armazem) {
+        this.itens = new ArrayList<>();
         setCliente(cliente);
         setArmazem(armazem);
-        setStatus(status);
+        setStatus("ABERTO");
     }
 
     public boolean adicionarItem(Produto p, int quantidade) {
 
-        if (p == null || quantidade <= 0 || quantidade > p.getQuantEmEstoque()) {
+        if (p == null || quantidade <= 0) {
             System.out.println("Pedido inválido.");
             return false;
         }
-        ItemPedido a = new ItemPedido(p, quantidade);
-        if (itens.contains(a)) {
-            a.setQuantidade(a.getQuantidade() + quantidade);
+
+        for (ItemPedido item : itens) {
+            if (item.getProduto() == p) {
+                int novaQuantidade = item.getQuantidade() + quantidade;
+                if (novaQuantidade > p.getQuantEmEstoque()) {
+                    System.out.println("Pedido inválido.");
+                    return false;
+                }
+                item.setQuantidade(novaQuantidade);
+                return true;
+            }
         }
-        itens.add(a);
+
+        if (quantidade > p.getQuantEmEstoque()) {
+            System.out.println("Pedido inválido.");
+            return false;
+        }
+
+        itens.add(new ItemPedido(p, quantidade));
         return true;
     }
 
@@ -37,8 +52,8 @@ public class Pedido {
         return tot;
     }
 
-    public int calcularTempoEspera() {
-        int tot = 0;
+    public double calcularTempoEspera() {
+        double tot = 0;
         for (ItemPedido a : itens) {
             tot += a.calcularTempoSeparacao();
         }
@@ -104,6 +119,10 @@ public class Pedido {
     public void setStatus(String status) {
         if (status != null)
             this.status = status;
+    }
+
+    public String exibirResumo(){
+        return "Total do pedido: "+calcularTotal()+" ||  Tempo de espera: "+calcularTempoEspera();
     }
 
 }

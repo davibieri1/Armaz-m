@@ -1,8 +1,9 @@
 package com.example.model;
 
 import java.time.LocalDate;
+import java.io.Serializable;
 
-public abstract class ProdutoPerecivel extends Produto {
+public abstract class ProdutoPerecivel extends Produto implements Serializable {
     private LocalDate dataDeValidade;
     private double temperaturaDeConservacao;
 

@@ -1,8 +1,9 @@
 package com.example.model;
 
+import java.io.Serializable;
 import java.time.LocalDate;
 
-public class Alimento extends ProdutoPerecivel {
+public class Alimento extends ProdutoPerecivel implements Serializable {
     private String categoria;
     private boolean organico;
 

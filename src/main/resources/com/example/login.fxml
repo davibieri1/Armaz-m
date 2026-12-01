@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox alignment="CENTER" spacing="12" prefWidth="360" prefHeight="320"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.example.controller.LoginController">
+    <padding><Insets top="24" right="24" bottom="24" left="24"/></padding>
+
+    <Label text="Sistema Armazém" style="-fx-font-size: 22px; -fx-font-weight: bold;"/>
+    <TextField fx:id="campoEmail" promptText="E-mail"/>
+    <PasswordField fx:id="campoSenha" promptText="Senha"/>
+    <Button text="Entrar" onAction="#entrar" maxWidth="Infinity"/>
+    <Button text="Criar conta" onAction="#irParaCadastro" maxWidth="Infinity"/>
+</VBox>

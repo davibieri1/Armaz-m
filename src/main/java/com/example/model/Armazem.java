@@ -1,8 +1,9 @@
 package com.example.model;
 
+import java.io.Serializable;
 import java.util.ArrayList;
 
-public class Armazem implements GerenciavelEstoque {
+public class Armazem implements GerenciavelEstoque, Serializable {
 
     private String nome;
     private Endereco endereco;
@@ -16,6 +17,11 @@ public class Armazem implements GerenciavelEstoque {
         setCapacidadeMax(capacidadeMax);
         setUltimoCodigo(ultimoCodigo);
         this.produtos = new ArrayList<>();
+    }
+
+    public Armazem(String nome, String rua, int numero, String cidade,
+                   double capacidadeMax, int ultimoCodigo) {
+        this(nome, new Endereco(rua, numero, cidade), capacidadeMax, ultimoCodigo);
     }
 
     public int gerarProximoCodigo() {

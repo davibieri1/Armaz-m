@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<ScrollPane fitToWidth="true" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.controller.ClienteController">
+    <content>
+        <VBox fx:id="painelCliente" spacing="12" prefWidth="800">
+            <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+            <Label text="Área do cliente" style="-fx-font-size: 22px; -fx-font-weight: bold;"/>
+
+            <Label text="Selecione um armazém"/>
+            <ComboBox fx:id="comboArmazens" promptText="Armazém" maxWidth="Infinity"/>
+
+            <Label text="Produtos disponíveis (produtos vencidos não são exibidos)"
+                   style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+            <TableView fx:id="tabelaProdutos" prefHeight="220">
+                <columns>
+                    <TableColumn fx:id="colunaCodigoProduto" text="Código" prefWidth="90"/>
+                    <TableColumn fx:id="colunaNomeProduto" text="Produto" prefWidth="260"/>
+                    <TableColumn fx:id="colunaPrecoProduto" text="Preço" prefWidth="150"/>
+                    <TableColumn fx:id="colunaEstoqueProduto" text="Em estoque" prefWidth="150"/>
+                </columns>
+            </TableView>
+
+            <HBox spacing="8" alignment="CENTER_LEFT">
+                <TextField fx:id="campoQuantidade" promptText="Quantidade" prefWidth="120"/>
+                <Button text="Adicionar ao pedido" onAction="#adicionarAoPedido"/>
+            </HBox>
+
+            <Label text="Seu pedido" style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+            <TableView fx:id="tabelaPedido" prefHeight="200">
+                <columns>
+                    <TableColumn fx:id="colunaNomeItem" text="Produto" prefWidth="350"/>
+                    <TableColumn fx:id="colunaQuantidadeItem" text="Quantidade" prefWidth="180"/>
+                    <TableColumn fx:id="colunaTotalItem" text="Total do item" prefWidth="180"/>
+                </columns>
+            </TableView>
+
+            <HBox spacing="20">
+                <Label fx:id="rotuloTotal" text="Total: R$ 0,00"/>
+                <Label fx:id="rotuloTempoEspera" text="Tempo de espera: 0"/>
+            </HBox>
+            <HBox spacing="8">
+                <Button text="Finalizar pedido" onAction="#finalizarPedido"/>
+                <Button text="Sair" onAction="#sair"/>
+            </HBox>
+        </VBox>
+    </content>
+</ScrollPane>
